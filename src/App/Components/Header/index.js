@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 import UploadButton from "./Upload.js";
+import PrintSettingsPanel from "./PrintSettingsPanel.js";
 const Header = ({ className }) => {
   const onTransfrom = () => {
     // get the file name
@@ -35,6 +36,7 @@ const Header = ({ className }) => {
       />
 
       <div className="menu">
+        <PrintSettingsPanel />
         <UploadButton className="button upload" />
         <p className="button download" onClick={onTransfrom}>
           <span role="img" aria-label="download">

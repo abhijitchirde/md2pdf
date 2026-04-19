@@ -3,13 +3,16 @@ import styled from 'styled-components';
 import { Header, Markdown } from './Components';
 import { Provider } from 'nonaction';
 import { TextContainer } from './Container';
+import { PrintSettingsProvider } from './Context/PrintSettingsContext';
 const App = ({ className }) => {
   return (
     <div className={className} id="md2pdf-app">
-      <Provider inject={[TextContainer]}>
-        <Header />
-        <Markdown />
-      </Provider>
+      <PrintSettingsProvider>
+        <Provider inject={[TextContainer]}>
+          <Header />
+          <Markdown />
+        </Provider>
+      </PrintSettingsProvider>
     </div>
   );
 };
